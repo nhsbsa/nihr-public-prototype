@@ -3,7 +3,7 @@
 {% from "contents-list/macro.njk" import contentsList %}
 
 {% block pageTitle %}
-  Location - Osteoarthritis Pain Management & Mobility Study - Be Part of Research
+  Location - Short bouts of daily movement for people with chronic low back pain - Be Part of Research
 {% endblock %}
 
 {% block content %}
@@ -11,7 +11,7 @@
 <div class="nhsuk-grid-row">
   <div class="nhsuk-grid-column-two-thirds">
 
-    <h1 class="nhsuk-heading-xl">Osteoarthritis Pain Management &amp; Mobility Study</h1>
+    <h1 class="nhsuk-heading-xl">Short bouts of daily movement for people with chronic low back pain</h1>
 
     <p class="nhsuk-body-l">Help researchers evaluate a new digital tool designed to support people living with osteoarthritis in managing joint pain and staying active.</p>
 
@@ -29,7 +29,7 @@
     }) }}
 
     <h2 class="nhsuk-heading-l">Taking part in the study</h2>
-    <p class="nhsuk-body">If you'd like to take part, please use the green 'Register interest' button on this page, or contact the study team at osteo.research@example.nhs.uk.</p>
+    <p class="nhsuk-body">If you'd like to take part, please use the green 'Register interest' button on this page, or contact the study team at backpain.research@example.nhs.uk.</p>
 
     <h2 class="nhsuk-heading-l">For more information</h2>
     <p class="nhsuk-body">This study is being run with the support of the NHS and the National Institute for Health and Care Research, working in partnership with the University of Birmingham.</p>
@@ -37,7 +37,7 @@
     <div class="nhsuk-u-margin-top-6 nhsuk-u-margin-bottom-5">
       {% if not data['hasRegisteredOsteo'] %}
         <div class="nhsuk-button-group">
-          {{ button({ text: "Register interest in this study", href: "/dashboard/v3.4/register-for-study" }) }}
+          {{ button({ text: "Register interest in this study", href: "/dashboard/v3.4/pre-screener-start" }) }}
         </div>
       {% else %}
         <div class="nhsuk-inset-text">

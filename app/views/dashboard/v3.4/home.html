@@ -61,23 +61,64 @@
 
     {% if hasProfileSignal %}
 
-      <p class="nhsuk-body">You have added conditions to your profile. <a class="nhsuk-link" href="/dashboard/v3.4/account-settings">Manage your conditions</a></p>
-
       <h2 class="nhsuk-heading-l nhsuk-u-margin-bottom-4">Your suggested studies</h2>
 
       <p class="nhsuk-body nhsuk-u-margin-top-6">We have identified these studies based on your health interests. You can find more by updating your conditions or searching.</p>
 
       {% set memoryMatch = data.broadInterests and ("Alzheimer's disease" in data.broadInterests or "Cognitive health" in data.broadInterests) %}
       {% set diabetesMatch = data.broadInterests and "Type 2 diabetes" in data.broadInterests %}
-      {% set osteoMatch = data.broadInterests and "Osteoarthritis" in data.broadInterests %}
+      {% set osteoMatch = data.broadInterests and "Back pain" in data.broadInterests %}
       {% set anySpecificMatch = memoryMatch or diabetesMatch or osteoMatch %}
 
       {% if anySpecificMatch %}
 
         {% if osteoMatch %}
-    {% if data.dismissedStudies and "Osteoarthritis Pain Management & Mobility Study" in data.dismissedStudies %}
+    {% if data.dismissedStudies and "Short bouts of daily movement for people with chronic low back pain" in data.dismissedStudies %}
     {% call card({ id: "study-osteo", classes: "nhsuk-u-margin-top-6" }) %}
-      {{ dismissedMessage("Osteoarthritis Pain Management & Mobility Study", "study-osteo") }}
+      {{ dismissedMessage("Short bouts of daily movement for people with chronic low back pain", "study-osteo") }}
+    {% endcall %}
+    {% else %}
+    {% if data.osteoStudyStatus == "not-eligible" %}
+    {% call card({ id: "study-osteo", classes: "nhsuk-u-margin-top-6" }) %}
+      <div class="nhsuk-card__heading-row">
+        <div>
+          <strong class="nhsuk-tag nhsuk-tag--grey">Not eligible</strong>
+          <span class="nhsuk-u-secondary-text-color">Reviewed on 18 Nov 2026</span>
+        </div>
+      </div>
+      <h3 class="nhsuk-heading-m nhsuk-u-margin-top-3"><a href="/dashboard/v3.4/study-osteo/page-1?status=rejected">Short bouts of daily movement for people with chronic low back pain</a></h3>
+      <div class="nhsuk-inset-text">
+        <span class="nhsuk-u-visually-hidden">Information: </span>
+        <p>Thank you for registering your interest. Unfortunately, your profile does not match the criteria needed for this study. You do not need to take any further action, and you can dismiss this study from your list.</p>
+      </div>
+      <p class="nhsuk-body"><strong>Medical conditions</strong> Chronic non-specific low back pain</p>
+      <p class="nhsuk-body"><strong>Gender</strong> Open to all</p>
+      <p class="nhsuk-body"><strong>Age</strong> 18 and over</p>
+      <p class="nhsuk-body"><strong>Locations</strong> Birmingham</p>
+      <p class="nhsuk-body-s nhsuk-u-margin-bottom-4">Testing whether very short, flexible bouts of movement throughout the day ("Snacktivity") is practical and helpful for people with chronic low back pain.</p>
+      <p class="nhsuk-body nhsuk-u-margin-bottom-4"><a class="nhsuk-link" href="/dashboard/v3.4/study-osteo/page-1?status=rejected">View study details</a></p>
+      {{ dismissStudyLink("Short bouts of daily movement for people with chronic low back pain", "study-osteo") }}
+    {% endcall %}
+    {% elif data.osteoStudyStatus == "accepted" %}
+    {% call card({ id: "study-osteo", classes: "nhsuk-u-margin-top-6" }) %}
+      <div class="nhsuk-card__heading-row">
+        <div>
+          <strong class="nhsuk-tag nhsuk-tag--green">Accepted</strong>
+          <span class="nhsuk-u-secondary-text-color">Reviewed on 18 Nov 2026</span>
+        </div>
+      </div>
+      <h3 class="nhsuk-heading-m nhsuk-u-margin-top-3"><a href="/dashboard/v3.4/study-osteo/page-1">Short bouts of daily movement for people with chronic low back pain</a></h3>
+      <div class="nhsuk-inset-text">
+        <span class="nhsuk-u-visually-hidden">Information: </span>
+        <p>The research team has reviewed your details and confirmed you can take part in this study. They will contact you directly with your next steps.</p>
+      </div>
+      <p class="nhsuk-body"><strong>Medical conditions</strong> Chronic non-specific low back pain</p>
+      <p class="nhsuk-body"><strong>Gender</strong> Open to all</p>
+      <p class="nhsuk-body"><strong>Age</strong> 18 and over</p>
+      <p class="nhsuk-body"><strong>Locations</strong> Birmingham</p>
+      <p class="nhsuk-body-s nhsuk-u-margin-bottom-4">Testing whether very short, flexible bouts of movement throughout the day ("Snacktivity") is practical and helpful for people with chronic low back pain.</p>
+      <p class="nhsuk-body nhsuk-u-margin-bottom-4"><a class="nhsuk-link" href="/dashboard/v3.4/study-osteo/page-1">View study details</a></p>
+      {{ dismissStudyLink("Short bouts of daily movement for people with chronic low back pain", "study-osteo") }}
     {% endcall %}
     {% else %}
     {% call card({ id: "study-osteo", classes: "nhsuk-u-margin-top-6" }) %}
@@ -88,23 +129,24 @@
           <span class="nhsuk-u-secondary-text-color">on {{ data['registeredDateOsteo'] | default('17 Nov 2026') }}</span>
           {% else %}
           {{ tag({ text: "Recruiting", classes: "nhsuk-tag--green" }) }}
-          <span class="nhsuk-u-secondary-text-color">Until Dec 2026</span>
+          <span class="nhsuk-u-secondary-text-color">Until Sep 2027</span>
           {% endif %}
         </div>
       </div>
-      <h3 class="nhsuk-heading-m nhsuk-u-margin-top-3"><a href="/dashboard/v3.4/study-osteo/page-1">Osteoarthritis Pain Management &amp; Mobility Study</a></h3>
-      <p class="nhsuk-body"><strong>Medical conditions</strong> Osteoarthritis</p>
+      <h3 class="nhsuk-heading-m nhsuk-u-margin-top-3"><a href="/dashboard/v3.4/study-osteo/page-1">Short bouts of daily movement for people with chronic low back pain</a></h3>
+      <p class="nhsuk-body"><strong>Medical conditions</strong> Chronic non-specific low back pain</p>
       <p class="nhsuk-body"><strong>Gender</strong> Open to all</p>
-      <p class="nhsuk-body"><strong>Age</strong> 50-85</p>
+      <p class="nhsuk-body"><strong>Age</strong> 18 and over</p>
       <p class="nhsuk-body"><strong>Locations</strong> Birmingham</p>
-      <p class="nhsuk-body-s nhsuk-u-margin-bottom-4">Evaluating digital self-management tools to help people manage osteoarthritis pain and improve daily mobility.</p>
+      <p class="nhsuk-body-s nhsuk-u-margin-bottom-4">Testing whether very short, flexible bouts of movement throughout the day ("Snacktivity") is practical and helpful for people with chronic low back pain.</p>
       {{ button({
         text: "View study details",
         href: "/dashboard/v3.4/study-osteo/page-1",
         classes: "nhsuk-button--secondary nhsuk-u-margin-bottom-0"
       }) }}
-      {{ dismissStudyLink("Osteoarthritis Pain Management & Mobility Study", "study-osteo") }}
+      {{ dismissStudyLink("Short bouts of daily movement for people with chronic low back pain", "study-osteo") }}
     {% endcall %}
+    {% endif %}
     {% endif %}
         {% endif %}
 
@@ -170,11 +212,59 @@
 
       {% else %}
 
-        <p class="nhsuk-body">We are always adding new research. While there is no relevant research for your profile today, you can discover hundreds of other studies by searching below, or updating your health interests.</p>
+        {% set osteoFallbackDismissed = data.dismissedStudies and "Short bouts of daily movement for people with chronic low back pain" in data.dismissedStudies %}
+        {% set memoryFallbackDismissed = data.dismissedStudies and "Understanding early memory changes in over-65s" in data.dismissedStudies %}
 
-    {% if data.dismissedStudies and "Osteoarthritis Pain Management & Mobility Study" in data.dismissedStudies %}
+        {% if osteoFallbackDismissed and memoryFallbackDismissed %}
+        <p class="nhsuk-body">We are always adding new research. While there is no relevant research for your profile today, you can discover hundreds of other studies by searching below, or updating your health interests.</p>
+        {% endif %}
+
+    {% if data.dismissedStudies and "Short bouts of daily movement for people with chronic low back pain" in data.dismissedStudies %}
     {% call card({ id: "study-osteo", classes: "nhsuk-u-margin-top-6" }) %}
-      {{ dismissedMessage("Osteoarthritis Pain Management & Mobility Study", "study-osteo") }}
+      {{ dismissedMessage("Short bouts of daily movement for people with chronic low back pain", "study-osteo") }}
+    {% endcall %}
+    {% else %}
+    {% if data.osteoStudyStatus == "not-eligible" %}
+    {% call card({ id: "study-osteo", classes: "nhsuk-u-margin-top-6" }) %}
+      <div class="nhsuk-card__heading-row">
+        <div>
+          <strong class="nhsuk-tag nhsuk-tag--grey">Not eligible</strong>
+          <span class="nhsuk-u-secondary-text-color">Reviewed on 18 Nov 2026</span>
+        </div>
+      </div>
+      <h3 class="nhsuk-heading-m nhsuk-u-margin-top-3"><a href="/dashboard/v3.4/study-osteo/page-1?status=rejected">Short bouts of daily movement for people with chronic low back pain</a></h3>
+      <div class="nhsuk-inset-text">
+        <span class="nhsuk-u-visually-hidden">Information: </span>
+        <p>Thank you for registering your interest. Unfortunately, your profile does not match the criteria needed for this study. You do not need to take any further action, and you can dismiss this study from your list.</p>
+      </div>
+      <p class="nhsuk-body"><strong>Medical conditions</strong> Chronic non-specific low back pain</p>
+      <p class="nhsuk-body"><strong>Gender</strong> Open to all</p>
+      <p class="nhsuk-body"><strong>Age</strong> 18 and over</p>
+      <p class="nhsuk-body"><strong>Locations</strong> Birmingham</p>
+      <p class="nhsuk-body-s nhsuk-u-margin-bottom-4">Testing whether very short, flexible bouts of movement throughout the day ("Snacktivity") is practical and helpful for people with chronic low back pain.</p>
+      <p class="nhsuk-body nhsuk-u-margin-bottom-4"><a class="nhsuk-link" href="/dashboard/v3.4/study-osteo/page-1?status=rejected">View study details</a></p>
+      {{ dismissStudyLink("Short bouts of daily movement for people with chronic low back pain", "study-osteo") }}
+    {% endcall %}
+    {% elif data.osteoStudyStatus == "accepted" %}
+    {% call card({ id: "study-osteo", classes: "nhsuk-u-margin-top-6" }) %}
+      <div class="nhsuk-card__heading-row">
+        <div>
+          <strong class="nhsuk-tag nhsuk-tag--green">Accepted</strong>
+          <span class="nhsuk-u-secondary-text-color">Reviewed on 18 Nov 2026</span>
+        </div>
+      </div>
+      <h3 class="nhsuk-heading-m nhsuk-u-margin-top-3"><a href="/dashboard/v3.4/study-osteo/page-1">Short bouts of daily movement for people with chronic low back pain</a></h3>
+      <div class="nhsuk-inset-text">
+        <span class="nhsuk-u-visually-hidden">Information: </span>
+        <p>The research team has reviewed your details and confirmed you can take part in this study. They will contact you directly with your next steps.</p>
+      </div>
+      <p class="nhsuk-body"><strong>Medical conditions</strong> Chronic non-specific low back pain</p>
+      <p class="nhsuk-body"><strong>Gender</strong> Open to all</p>
+      <p class="nhsuk-body"><strong>Age</strong> 18 and over</p>
+      <p class="nhsuk-body"><strong>Locations</strong> Birmingham</p>
+      <p class="nhsuk-body-s nhsuk-u-margin-bottom-4">Testing whether very short, flexible bouts of movement throughout the day ("Snacktivity") is practical and helpful for people with chronic low back pain.</p>
+      <p class="nhsuk-body nhsuk-u-margin-bottom-4"><a class="nhsuk-link" href="/dashboard/v3.4/study-osteo/page-1">View study details</a></p>
+      {{ dismissStudyLink("Short bouts of daily movement for people with chronic low back pain", "study-osteo") }}
     {% endcall %}
     {% else %}
     {% call card({ id: "study-osteo", classes: "nhsuk-u-margin-top-6" }) %}
@@ -185,23 +275,24 @@
           <span class="nhsuk-u-secondary-text-color">on {{ data['registeredDateOsteo'] | default('17 Nov 2026') }}</span>
           {% else %}
           {{ tag({ text: "Recruiting", classes: "nhsuk-tag--green" }) }}
-          <span class="nhsuk-u-secondary-text-color">Until Dec 2026</span>
+          <span class="nhsuk-u-secondary-text-color">Until Sep 2027</span>
           {% endif %}
         </div>
       </div>
-      <h3 class="nhsuk-heading-m nhsuk-u-margin-top-3"><a href="/dashboard/v3.4/study-osteo/page-1">Osteoarthritis Pain Management &amp; Mobility Study</a></h3>
-      <p class="nhsuk-body"><strong>Medical conditions</strong> Osteoarthritis</p>
+      <h3 class="nhsuk-heading-m nhsuk-u-margin-top-3"><a href="/dashboard/v3.4/study-osteo/page-1">Short bouts of daily movement for people with chronic low back pain</a></h3>
+      <p class="nhsuk-body"><strong>Medical conditions</strong> Chronic non-specific low back pain</p>
       <p class="nhsuk-body"><strong>Gender</strong> Open to all</p>
-      <p class="nhsuk-body"><strong>Age</strong> 50-85</p>
+      <p class="nhsuk-body"><strong>Age</strong> 18 and over</p>
       <p class="nhsuk-body"><strong>Locations</strong> Birmingham</p>
-      <p class="nhsuk-body-s nhsuk-u-margin-bottom-4">Evaluating digital self-management tools to help people manage osteoarthritis pain and improve daily mobility.</p>
+      <p class="nhsuk-body-s nhsuk-u-margin-bottom-4">Testing whether very short, flexible bouts of movement throughout the day ("Snacktivity") is practical and helpful for people with chronic low back pain.</p>
       {{ button({
         text: "View study details",
         href: "/dashboard/v3.4/study-osteo/page-1",
         classes: "nhsuk-button--secondary nhsuk-u-margin-bottom-0"
       }) }}
-      {{ dismissStudyLink("Osteoarthritis Pain Management & Mobility Study", "study-osteo") }}
+      {{ dismissStudyLink("Short bouts of daily movement for people with chronic low back pain", "study-osteo") }}
     {% endcall %}
+    {% endif %}
     {% endif %}
 
     {% if data.dismissedStudies and "Understanding early memory changes in over-65s" in data.dismissedStudies %}

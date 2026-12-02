@@ -1,0 +1,261 @@
+{% extends 'layout-blank.html' %}
+
+{% block pageTitle %}
+  NHS App preview: Messages
+{% endblock %}
+
+{% block beforeContent %}
+{% endblock %}
+
+{% block content %}
+<style>
+  html, body {
+    background-color: #d8dde0 !important;
+    margin: 0;
+  }
+
+  .nhsapp-preview-page {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: #f0f4f5;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+    padding: 16px 16px 80px;
+  }
+
+  .nhsapp-preview-label {
+    max-width: 100%;
+    margin: 0 0 16px;
+    color: #4c6272;
+    font-size: 16px;
+  }
+
+  .nhsapp-preview-frame {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    border: 1px solid #d8dde0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Same fixed bottom tab bar as the rest of v3.4-nhs-app */
+  .nhsapp-bottom-tabbar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    box-sizing: border-box;
+    z-index: 100;
+    display: flex;
+    background-color: #ffffff;
+    border-top: 1px solid #d8dde0;
+    box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.08);
+  }
+
+  .nhsapp-bottom-tabbar a,
+  .nhsapp-bottom-tabbar span {
+    flex: 1;
+    text-align: center;
+    padding: 8px 4px 10px;
+    font-size: 13px;
+    color: #4c6272;
+    text-decoration: none;
+  }
+
+  .nhsapp-bottom-tabbar a[aria-current="true"] {
+    color: #005eb8;
+    font-weight: bold;
+  }
+
+  .nhsapp-bottom-tabbar span {
+    color: #aeb7bd;
+  }
+
+  .nhsapp-preview-statusbar {
+    background-color: #ffffff;
+    padding: 8px 16px 0;
+    font-size: 13px;
+    color: #212b32;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .nhsapp-preview-titlebar {
+    background-color: #005eb8;
+    color: #ffffff;
+    padding: 16px;
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  .nhsapp-preview-messages-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nhsapp-preview-message {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: none;
+    border-bottom: 1px solid #d8dde0;
+    background-color: #ffffff;
+    padding: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .nhsapp-preview-message:focus {
+    outline: 4px solid #ffeb3b;
+    outline-offset: -4px;
+  }
+
+  .nhsapp-preview-message-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+
+  .nhsapp-preview-message-sender {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    color: #212b32;
+  }
+
+  .nhsapp-preview-unread-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #005eb8;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+
+  .nhsapp-preview-message--unread .nhsapp-preview-message-sender,
+  .nhsapp-preview-message--unread .nhsapp-preview-message-title {
+    font-weight: bold;
+  }
+
+  .nhsapp-preview-message--read .nhsapp-preview-message-sender,
+  .nhsapp-preview-message--read .nhsapp-preview-message-title,
+  .nhsapp-preview-message--read .nhsapp-preview-message-snippet {
+    color: #768692;
+    font-weight: normal;
+  }
+
+  .nhsapp-preview-message-time {
+    font-size: 14px;
+    color: #4c6272;
+    flex-shrink: 0;
+    margin-left: 8px;
+  }
+
+  .nhsapp-preview-message-title {
+    font-size: 16px;
+    color: #212b32;
+    margin: 0 0 4px;
+  }
+
+  .nhsapp-preview-message-snippet {
+    font-size: 14px;
+    color: #4c6272;
+    margin: 0;
+  }
+</style>
+
+<div class="nhsapp-preview-page">
+
+  <p class="nhsapp-preview-label nhsuk-u-margin-bottom-4">NHS App preview &mdash; this is a mock Messages inbox for research sessions, not the real NHS App.</p>
+
+  <div class="nhsapp-preview-frame">
+
+    <div class="nhsapp-preview-statusbar">
+      <span>9:41</span>
+      <span>NHS App</span>
+    </div>
+
+    <div class="nhsapp-preview-titlebar">
+      Messages
+    </div>
+
+    <ul class="nhsapp-preview-messages-list">
+
+      <li>
+      {% if scenario == 'not-eligible' %}
+        <a class="nhsapp-preview-message nhsapp-preview-message--unread" href="/dashboard/v3.4-nhs-app/nhs-app-message-detail?scenario=not-eligible">
+          <div class="nhsapp-preview-message-top">
+            <span class="nhsapp-preview-message-sender"><span class="nhsapp-preview-unread-dot" aria-hidden="true"></span>Be Part of Research</span>
+            <span class="nhsapp-preview-message-time">Today</span>
+          </div>
+          <p class="nhsapp-preview-message-title">Update about your interest in a research study</p>
+          <p class="nhsapp-preview-message-snippet">There's an update about a research study you expressed interest in. Tap to view.</p>
+        </a>
+      {% elif scenario == 'accepted' %}
+        <a class="nhsapp-preview-message nhsapp-preview-message--unread" href="/dashboard/v3.4-nhs-app/nhs-app-message-detail?scenario=accepted">
+          <div class="nhsapp-preview-message-top">
+            <span class="nhsapp-preview-message-sender"><span class="nhsapp-preview-unread-dot" aria-hidden="true"></span>Be Part of Research</span>
+            <span class="nhsapp-preview-message-time">Today</span>
+          </div>
+          <p class="nhsapp-preview-message-title">You've been recruited to a research study</p>
+          <p class="nhsapp-preview-message-snippet">A research team has confirmed you can take part. Tap to view your study update.</p>
+        </a>
+      {% else %}
+        <a class="nhsapp-preview-message nhsapp-preview-message--unread" href="/dashboard/v3.4-nhs-app/nhs-app-message-detail">
+          <div class="nhsapp-preview-message-top">
+            <span class="nhsapp-preview-message-sender"><span class="nhsapp-preview-unread-dot" aria-hidden="true"></span>Be Part of Research</span>
+            <span class="nhsapp-preview-message-time">Today</span>
+          </div>
+          <p class="nhsapp-preview-message-title">There's a study that may interest you</p>
+          <p class="nhsapp-preview-message-snippet">We've found a research study on Be Part of Research that may interest you. Tap to view.</p>
+        </a>
+      {% endif %}
+      </li>
+
+      <li>
+        <span class="nhsapp-preview-message nhsapp-preview-message--read">
+          <div class="nhsapp-preview-message-top">
+            <span class="nhsapp-preview-message-sender">Hospital Appointments</span>
+            <span class="nhsapp-preview-message-time">Mon</span>
+          </div>
+          <p class="nhsapp-preview-message-title">Appointment reminder</p>
+          <p class="nhsapp-preview-message-snippet">Your appointment is confirmed for next week.</p>
+        </span>
+      </li>
+
+      <li>
+        <span class="nhsapp-preview-message nhsapp-preview-message--read">
+          <div class="nhsapp-preview-message-top">
+            <span class="nhsapp-preview-message-sender">GP Surgery</span>
+            <span class="nhsapp-preview-message-time">Last week</span>
+          </div>
+          <p class="nhsapp-preview-message-title">Prescription ready for collection</p>
+          <p class="nhsapp-preview-message-snippet">Your repeat prescription is ready at your nominated pharmacy.</p>
+        </span>
+      </li>
+
+    </ul>
+
+  </div>
+
+  <nav class="nhsapp-bottom-tabbar" aria-label="Primary">
+    <a href="/dashboard/v3.4-nhs-app/home">Home</a>
+    <span aria-disabled="true">Services</span>
+    <span aria-disabled="true">Your health</span>
+    <a href="/dashboard/v3.4-nhs-app/nhs-app-messages" aria-current="true">Messages</a>
+  </nav>
+
+</div>
+{% endblock %}

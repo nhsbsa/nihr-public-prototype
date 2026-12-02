@@ -8,6 +8,13 @@
 
 <div class="nhsuk-grid-row">
   <div class="nhsuk-grid-column-full">
+    {% if data.accountStatus == 'optout' %}
+      {{ notificationBanner({
+        titleText: "Important",
+        html: "<p>Your account is opted out. Study matching has been stopped for your account. Your information and data have not been deleted &mdash; you can resume study matching at any time below.</p>"
+      }) }}
+    {% endif %}
+
     {% if query.updated %}
       {{ notificationBanner({
         variant: "success",
@@ -28,7 +35,7 @@
       rows: [
         {
           key: { text: "Name" },
-          value: { text: "Jane Doe" }
+          value: { text: "John Jones" }
         },
         {
           key: { text: "Date of birth" },
@@ -36,13 +43,11 @@
         },
         {
           key: { text: "Email" },
-          value: { text: "john.j@email.com" },
-          actions: { items: [ { href: "edit-preference", text: "Change", visuallyHiddenText: "email address" } ] }
+          value: { text: "john.j@email.com" }
         },
         {
           key: { text: "Postcode" },
-          value: { text: "B44 0AA" },
-          actions: { items: [ { href: "edit-preference", text: "Change", visuallyHiddenText: "postcode" } ] }
+          value: { text: "B44 0AA" }
         }
       ]
     }) }}
@@ -93,8 +98,7 @@
           formGroup: { classes: "nhsuk-u-margin-bottom-4" },
           items: [
             { value: "active", text: "Active & matching", id: "status-active", checked: (data.accountStatus == "active" or not data.accountStatus) },
-            { value: "optout", text: "Opt out", id: "status-optout", checked: (data.accountStatus == "optout"), hint: { text: "Stop study matching but keep your account and information. You can resume at any time." } },
-            { value: "close", text: "Close account", id: "status-close", checked: (data.accountStatus == "close"), hint: { text: "Permanently delete your account and all your data." } }
+            { value: "optout", text: "Opt out", id: "status-optout", checked: (data.accountStatus == "optout"), hint: { text: "Stop study matching but keep your account and information. You can resume at any time." } }
           ]
         }) }}
         {{ button({
@@ -104,6 +108,14 @@
         }) }}
       </form>
     {% endcall %}
+
+    <h2 class="nhsuk-heading-m nhsuk-u-margin-top-6" id="close-account">Close your account</h2>
+    <p class="nhsuk-body">Closing your account will permanently delete your account and all of your data. This cannot be undone.</p>
+    {{ button({
+      text: "Close your account",
+      href: "close-account",
+      classes: "nhsuk-button--secondary nhsuk-u-margin-bottom-0"
+    }) }}
   </div>
 
 </div>

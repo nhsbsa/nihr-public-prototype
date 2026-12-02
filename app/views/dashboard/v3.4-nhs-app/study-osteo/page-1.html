@@ -1,0 +1,80 @@
+{% extends "dashboard/v3.4-nhs-app/layout.html" %}
+
+{% from "contents-list/macro.njk" import contentsList %}
+
+{% block pageTitle %}
+  Who can take part - Short bouts of daily movement for people with chronic low back pain - Be Part of Research
+{% endblock %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "/dashboard/v3.4-nhs-app/home",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+
+    <h1 class="nhsuk-heading-xl">Short bouts of daily movement for people with chronic low back pain</h1>
+
+    {% if query.status == 'rejected' %}
+      <div class="nhsuk-inset-text">
+        <span class="nhsuk-u-visually-hidden">Information: </span>
+        <h3 class="nhsuk-heading-s">You are not eligible for this study</h3>
+        <p>The research team has reviewed your details. Unfortunately, your profile does not match the specific medical criteria needed for this phase of the study.</p>
+        <p>Thank you for registering your interest. You do not need to take any further action for this study.</p>
+      </div>
+    {% elif data['hasRegisteredOsteo'] %}
+      <div class="nhsuk-inset-text">
+        <span class="nhsuk-u-visually-hidden">Information: </span>
+        <p>You have registered your interest in this study. Your details have been sent to the research team.</p>
+      </div>
+    {% endif %}
+
+    <p class="nhsuk-body-l">Testing whether very short, flexible bouts of movement throughout the day ("Snacktivity") is practical and helpful for people with chronic low back pain.</p>
+
+    <div class="nhsuk-u-margin-bottom-4">
+      <strong class="nhsuk-tag nhsuk-tag--blue">Online</strong>
+      <strong class="nhsuk-tag nhsuk-tag--yellow">Birmingham</strong>
+    </div>
+
+    {{ contentsList({
+      items: [
+        { href: "/dashboard/v3.4-nhs-app/study-osteo/page-1", text: "Study overview", current: true },
+        { href: "/dashboard/v3.4-nhs-app/study-osteo/page-2", text: "What does the study involve" },
+        { href: "/dashboard/v3.4-nhs-app/study-osteo/page-3", text: "Taking part in the study" }
+      ]
+    }) }}
+
+    <h2 class="nhsuk-heading-l">About the study</h2>
+    <p class="nhsuk-body">A team of researchers is carrying out a study, nicknamed "Snacktivity", to find out whether short, flexible bursts of movement spread across the day can help people with chronic low back pain. We know that staying active can help reduce pain and improve function, but structured exercise programmes do not suit everyone. This study aims to see whether brief, easy-to-fit activity "snacks" can be a realistic alternative.</p>
+
+    <h2 class="nhsuk-heading-l">Study location</h2>
+    <p class="nhsuk-body">The study is mostly online, but includes an initial visit to the Birmingham Regional Hub.</p>
+    <p class="nhsuk-body">Birmingham Regional Hub<br>12 Broad Street<br>Birmingham<br>B1 2EA</p>
+
+    <h2 class="nhsuk-heading-l">Who can participate in the study?</h2>
+    <p class="nhsuk-body">You may be able to take part in this study if:</p>
+    <ul class="nhsuk-list nhsuk-list--bullet">
+      <li>you are aged 18 or over</li>
+      <li>you have had low back pain for 3 months or longer</li>
+      <li>you are living independently and able to do light physical movement as part of your daily activities</li>
+      <li>you are not currently taking part in another clinical trial</li>
+    </ul>
+
+    {{ pagination({
+      next: {
+        labelText: "What does the study involve",
+        href: "/dashboard/v3.4-nhs-app/study-osteo/page-2"
+      }
+    }) }}
+
+  </div>
+</div>
+
+{% include "dashboard/v3.4-nhs-app/partials/prototype-nav.html" %}
+
+{% endblock %}

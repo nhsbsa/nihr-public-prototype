@@ -1,0 +1,133 @@
+{% extends 'layout-blank.html' %}
+
+{% block pageTitle %}
+  Email preview: You've been accepted onto a research study
+{% endblock %}
+
+{% block beforeContent %}
+{% endblock %}
+
+{% block content %}
+<style>
+  html, body {
+    background-color: #fff !important;
+  }
+
+  .email-preview-page {
+    background-color: #f1f1f1;
+    padding: 24px 0 48px;
+  }
+
+  .email-preview-inbox-label {
+    max-width: 640px;
+    margin: 0 auto 16px;
+    color: #4c6272;
+    font-size: 16px;
+  }
+
+  .email-preview-frame {
+    max-width: 640px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border: 1px solid #d8dde0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  }
+
+  .email-preview-brand-header {
+    background-color: #ffffff;
+    border-bottom: 2px solid #005eb8;
+    padding: 16px 24px;
+  }
+
+  .email-preview-brand-header img {
+    height: 32px;
+    width: auto;
+    display: block;
+  }
+
+  .email-preview-meta {
+    padding: 20px 24px;
+    border-bottom: 1px solid #d8dde0;
+    font-size: 16px;
+    color: #212b32;
+  }
+
+  .email-preview-meta p {
+    margin: 0 0 4px;
+  }
+
+  .email-preview-meta .email-preview-meta-label {
+    display: inline-block;
+    min-width: 56px;
+    color: #4c6272;
+  }
+
+  .email-preview-meta .email-preview-subject {
+    margin-top: 8px;
+    font-weight: bold;
+  }
+
+  .email-preview-body {
+    padding: 24px;
+  }
+
+  .email-preview-study-card {
+    border: 1px solid #d8dde0;
+    border-left: 4px solid #007f3b;
+    padding: 16px;
+    margin: 24px 0;
+    background-color: #f0f4f5;
+  }
+
+  .email-preview-footer {
+    padding: 16px 24px 24px;
+    border-top: 1px solid #d8dde0;
+  }
+
+  .email-preview-footer p {
+    color: #4c6272;
+  }
+</style>
+
+<div class="email-preview-page">
+
+  <p class="email-preview-inbox-label nhsuk-u-margin-bottom-4">Email preview &mdash; this is a mock inbox screen for research sessions, not a real inbox.</p>
+
+  <div class="email-preview-frame">
+
+    <div class="email-preview-brand-header">
+      <img src="/assets/images/BPOR-logo.svg" alt="Be Part of Research">
+    </div>
+
+    <div class="email-preview-meta">
+      <p><span class="email-preview-meta-label">From:</span> Be Part of Research &lt;bepartofresearch@nihr.ac.uk&gt;</p>
+      <p><span class="email-preview-meta-label">To:</span> John Jones</p>
+      <p class="email-preview-subject">Subject: You've been recruited to a research study</p>
+    </div>
+
+    <div class="email-preview-body">
+
+      <p class="nhsuk-body">Dear John,</p>
+
+      <p class="nhsuk-body">We're pleased to let you know that you've been successfully recruited to take part in Short bouts of daily movement for people with chronic low back pain through Be Part of Research.</p>
+
+      <p class="nhsuk-body">The research team will contact you directly to confirm the details of your participation, including any next steps.</p>
+
+      <p class="nhsuk-body">Thank you for volunteering to take part in research and helping to support health and care research.</p>
+
+      <p class="nhsuk-body">You can view the status of your studies on your <a href="/dashboard/v3.4/dev-accepted">Be Part of Research dashboard</a>.</p>
+
+      <p class="nhsuk-body">If you have any questions for the Be Part of Research team, you can reply to this email.</p>
+
+      <p class="nhsuk-body">If you've changed your mind and no longer wish to receive study invitations or other content from Be Part of Research, you can <a href="/dashboard/v3.4/account-settings">log in to your account</a> and update your preferences.</p>
+
+    </div>
+
+    <div class="email-preview-footer">
+      <p class="nhsuk-body-s nhsuk-u-margin-bottom-0">The Be Part of Research team</p>
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}

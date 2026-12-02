@@ -1,0 +1,259 @@
+{% extends 'layout-blank.html' %}
+
+{% block pageTitle %}
+  NHS App preview: Message
+{% endblock %}
+
+{% block beforeContent %}
+{% endblock %}
+
+{% block content %}
+<style>
+  html, body {
+    background-color: #d8dde0 !important;
+    margin: 0;
+  }
+
+  .nhsapp-preview-page {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: #f0f4f5;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+    padding: 16px 16px 80px;
+  }
+
+  .nhsapp-preview-label {
+    max-width: 100%;
+    margin: 0 0 16px;
+    color: #4c6272;
+    font-size: 16px;
+  }
+
+  .nhsapp-preview-frame {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    border: 1px solid #d8dde0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Same fixed bottom tab bar as the rest of v3.4-nhs-app */
+  .nhsapp-bottom-tabbar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    box-sizing: border-box;
+    z-index: 100;
+    display: flex;
+    background-color: #ffffff;
+    border-top: 1px solid #d8dde0;
+    box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.08);
+  }
+
+  .nhsapp-bottom-tabbar a,
+  .nhsapp-bottom-tabbar span {
+    flex: 1;
+    text-align: center;
+    padding: 8px 4px 10px;
+    font-size: 13px;
+    color: #4c6272;
+    text-decoration: none;
+  }
+
+  .nhsapp-bottom-tabbar a[aria-current="true"] {
+    color: #005eb8;
+    font-weight: bold;
+  }
+
+  .nhsapp-bottom-tabbar span {
+    color: #aeb7bd;
+  }
+
+  .nhsapp-preview-statusbar {
+    background-color: #ffffff;
+    padding: 8px 16px 0;
+    font-size: 13px;
+    color: #212b32;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .nhsapp-message-detail-topbar {
+    background-color: #ffffff;
+    padding: 12px 16px;
+    border-bottom: 1px solid #d8dde0;
+  }
+
+  .nhsapp-message-detail-back {
+    display: inline-block;
+    color: #005eb8;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .nhsapp-message-detail-back:hover,
+  .nhsapp-message-detail-back:focus {
+    text-decoration: underline;
+  }
+
+  .nhsapp-message-detail-meta {
+    padding: 16px;
+    border-bottom: 1px solid #d8dde0;
+  }
+
+  .nhsapp-message-detail-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #212b32;
+    margin: 0 0 12px;
+  }
+
+  .nhsapp-message-detail-sender-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .nhsapp-message-detail-sender {
+    font-size: 16px;
+    color: #212b32;
+    font-weight: bold;
+    margin: 0;
+  }
+
+  .nhsapp-message-detail-date {
+    font-size: 14px;
+    color: #4c6272;
+    margin: 0;
+  }
+
+  .nhsapp-message-detail-body {
+    padding: 24px 16px;
+  }
+
+  .nhsapp-message-detail-body p {
+    margin: 0 0 16px;
+  }
+
+  .nhsapp-message-detail-body p:last-child {
+    margin-bottom: 0;
+  }
+</style>
+
+<div class="nhsapp-preview-page">
+
+  <p class="nhsapp-preview-label nhsuk-u-margin-bottom-4">NHS App preview &mdash; this is a mock message screen for research sessions, not the real NHS App.</p>
+
+  <div class="nhsapp-preview-frame">
+
+    <div class="nhsapp-preview-statusbar">
+      <span>9:41</span>
+      <span>NHS App</span>
+    </div>
+
+    <div class="nhsapp-message-detail-topbar">
+      <a class="nhsapp-message-detail-back" href="/dashboard/v3.4-nhs-app/nhs-app-messages{% if query.scenario %}?scenario={{ query.scenario }}{% endif %}">&lsaquo; Back to Messages</a>
+    </div>
+
+    {% if query.scenario == 'not-eligible' %}
+    <div class="nhsapp-message-detail-meta">
+      <p class="nhsapp-message-detail-title">Update about your interest in a research study</p>
+      <div class="nhsapp-message-detail-sender-row">
+        <p class="nhsapp-message-detail-sender">Be Part of Research</p>
+        <p class="nhsapp-message-detail-date">Today</p>
+      </div>
+    </div>
+
+    <div class="nhsapp-message-detail-body">
+
+      <p class="nhsuk-body">Dear John,</p>
+
+      <p class="nhsuk-body">Thank you for expressing your interest in taking part in Short bouts of daily movement for people with chronic low back pain through Be Part of Research.</p>
+
+      <p class="nhsuk-body">Following your screening with the research team, we've been informed that you're not eligible to take part in this study.</p>
+
+      <p class="nhsuk-body">Thank you for taking the time to explore this research opportunity. There may be other studies that interest you in the future.</p>
+
+      <p class="nhsuk-body">If you have any questions about the screening process or your eligibility for this study, please contact the research team directly.</p>
+
+      <p class="nhsuk-body">You can view the status of your studies on your <a href="/dashboard/v3.4-nhs-app/open-not-eligible">Be Part of Research dashboard</a>.</p>
+
+      <p class="nhsuk-body">If you have any questions, you can contact the Be Part of Research team.</p>
+
+      <p class="nhsuk-body">If you've changed your mind and no longer wish to receive study invitations or other content from Be Part of Research, you can <a href="/dashboard/v3.4-nhs-app/account-settings">log in to your account</a> and update your preferences.</p>
+
+    </div>
+    {% elif query.scenario == 'accepted' %}
+    <div class="nhsapp-message-detail-meta">
+      <p class="nhsapp-message-detail-title">You've been recruited to a research study</p>
+      <div class="nhsapp-message-detail-sender-row">
+        <p class="nhsapp-message-detail-sender">Be Part of Research</p>
+        <p class="nhsapp-message-detail-date">Today</p>
+      </div>
+    </div>
+
+    <div class="nhsapp-message-detail-body">
+
+      <p class="nhsuk-body">Dear John,</p>
+
+      <p class="nhsuk-body">We're pleased to let you know that you've been successfully recruited to take part in Short bouts of daily movement for people with chronic low back pain through Be Part of Research.</p>
+
+      <p class="nhsuk-body">The research team will contact you directly to confirm the details of your participation, including any next steps.</p>
+
+      <p class="nhsuk-body">Thank you for volunteering to take part in research and helping to support health and care research.</p>
+
+      <p class="nhsuk-body">You can view the status of your studies on your <a href="/dashboard/v3.4-nhs-app/dev-accepted">Be Part of Research dashboard</a>.</p>
+
+      <p class="nhsuk-body">If you have any questions, you can contact the Be Part of Research team.</p>
+
+      <p class="nhsuk-body">If you've changed your mind and no longer wish to receive study invitations or other content from Be Part of Research, you can <a href="/dashboard/v3.4-nhs-app/account-settings">log in to your account</a> and update your preferences.</p>
+
+    </div>
+    {% else %}
+    <div class="nhsapp-message-detail-meta">
+      <p class="nhsapp-message-detail-title">There's a study that may interest you</p>
+      <div class="nhsapp-message-detail-sender-row">
+        <p class="nhsapp-message-detail-sender">Be Part of Research</p>
+        <p class="nhsapp-message-detail-date">Today</p>
+      </div>
+    </div>
+
+    <div class="nhsapp-message-detail-body">
+
+      <p class="nhsuk-body">Dear John,</p>
+
+      <p class="nhsuk-body">We're contacting you because you told us you're interested in hearing about research studies when you registered with Be Part of Research.</p>
+
+      <p class="nhsuk-body">You may want to explore Short bouts of daily movement for people with chronic low back pain. You <a href="/dashboard/v3.4-nhs-app/sign-in-continue">can read about the study and how to take part.</a></p>
+
+      <p class="nhsuk-body">Your volunteer ID for this study is: BPR-49281. You'll need to mention this to the research team, if you decide to take part.</p>
+
+      <p class="nhsuk-body">If you have any questions, you can contact the Be Part of Research team.</p>
+
+      <p class="nhsuk-body">If you've changed your mind and no longer wish to receive study invitations or other content from Be Part of Research, you can <a href="/dashboard/v3.4-nhs-app/account-settings">log in to your account</a> and update your preferences.</p>
+
+    </div>
+    {% endif %}
+
+  </div>
+
+  <nav class="nhsapp-bottom-tabbar" aria-label="Primary">
+    <a href="/dashboard/v3.4-nhs-app/home">Home</a>
+    <span aria-disabled="true">Services</span>
+    <span aria-disabled="true">Your health</span>
+    <a href="/dashboard/v3.4-nhs-app/nhs-app-messages" aria-current="true">Messages</a>
+  </nav>
+
+</div>
+{% endblock %}

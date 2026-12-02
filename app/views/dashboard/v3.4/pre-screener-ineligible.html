@@ -11,7 +11,9 @@
 
     <h1 class="nhsuk-heading-xl">You are not eligible for this study</h1>
 
-    <p class="nhsuk-body">Based on your answers, you do not meet the specific criteria for the <strong>Osteoarthritis Pain Management & Mobility Study</strong> at this time.</p>
+    <p class="nhsuk-body">Your eligibility is checked carefully to make sure it's safe and appropriate for you to take part.</p>
+
+    <p class="nhsuk-body">Based on your answers, you do not meet the specific criteria for the <strong>Short bouts of daily movement for people with chronic low back pain</strong> study at this time.</p>
 
     {% call card({ classes: "nhsuk-card--grey nhsuk-u-margin-top-6" }) %}
       <h2 class="nhsuk-heading-m">What you can do next</h2>
@@ -22,8 +24,14 @@
     {% endcall %}
 
     <div class="nhsuk-u-margin-top-6">
-      {{ button({ text: "Return to dashboard", href: "set-state?accountStatus=active&studyDismissed=false", classes: "nhsuk-u-margin-bottom-0" }) }}
+      {{ button({ text: "Return to dashboard", href: "home", classes: "nhsuk-u-margin-bottom-0" }) }}
     </div>
+
+    <hr class="nhsuk-section-break nhsuk-section-break--visible nhsuk-u-margin-top-6">
+
+    <p class="nhsuk-body-s nhsuk-u-secondary-text-color nhsuk-u-margin-bottom-0">
+      <a class="nhsuk-u-secondary-text-color" href="/dashboard/v3.4/email-rejected">Continue to follow-up email (prototype)</a>
+    </p>
 
   </div>
 </div>

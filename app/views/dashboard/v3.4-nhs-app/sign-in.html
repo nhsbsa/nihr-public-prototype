@@ -1,0 +1,27 @@
+{% extends 'layout-blank.html' %}
+
+{% block pageTitle %}
+  Sign in with NHS login - Be Part of Research
+{% endblock %}
+
+{% block content %}
+
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+
+    <h1 class="nhsuk-heading-l">Sign in to continue</h1>
+
+    <p class="nhsuk-body">Sign in with NHS login to confirm it's you before viewing your matched study.</p>
+
+    <p>
+      <a href="/dashboard/v3.4-nhs-app/sign-in-continue" role="button" draggable="false" class="nhslogin-button" data-module="nhsuk-button">
+        Continue to NHS login
+      </a>
+    </p>
+
+  </div>
+</div>
+
+{% include "dashboard/v3.4-nhs-app/partials/prototype-nav.html" %}
+
+{% endblock %}
