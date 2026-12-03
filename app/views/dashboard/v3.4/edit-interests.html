@@ -10,8 +10,9 @@
 
 <div class="nhsuk-grid-row">
   <div class="nhsuk-grid-column-two-thirds">
-    <h1 class="nhsuk-heading-xl">Customise your areas of interest</h1>
-    <p class="nhsuk-body">We use this to send you general research news and newsletters, even for areas without a diagnosed condition.</p>
+    <h1 class="nhsuk-heading-xl">Change your research interests</h1>
+    <p class="nhsuk-body">Add new areas of research you are interested in or to get notified about more research. You can also remove areas of research if you are getting too many notifications.</p>
+    <p class="nhsuk-body">You don't have to have a condition to register an interest in taking part of research into it.</p>
 
     {% set broadInterestItems = [] %}
     {% for key, category in healthConditionsData %}
@@ -26,8 +27,8 @@
       <input type="hidden" name="broadInterests" value="_unchecked">
 
       {{ searchableCheckboxes({
-        label: { text: "Which areas of research are you interested in?", size: "m" },
-        hint: { text: "Start typing to filter the list, or scroll to browse all areas." },
+        label: { text: "Choose areas of research you are interested in", size: "m" },
+        hint: { text: "Start typing to see suggestions" },
         id: "broadInterests",
         name: "broadInterests",
         showAllOptions: true,
