@@ -15,11 +15,11 @@
     <p class="nhsuk-body">You don't have to have a condition to register an interest in taking part of research into it.</p>
 
     {% set broadInterestItems = [] %}
-    {% for key, category in healthConditionsData %}
+    {% for interestText in interestOptions %}
       {% set _ = broadInterestItems.push({
-        value: category.text,
-        text: category.text,
-        checked: (data.broadInterests and category.text in data.broadInterests)
+        value: interestText,
+        text: interestText,
+        checked: (data.broadInterests and interestText in data.broadInterests)
       }) %}
     {% endfor %}
 

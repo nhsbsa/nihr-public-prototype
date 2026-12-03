@@ -10,15 +10,64 @@ router.use(function (req, res, next) {
 
 })
 
+router.get('/email-match-notification', function (req, res) {
+
+    // Step 1 of the flow A/B wiring: capture ?flow=accepted / ?flow=not-eligible
+    // into session so later screens (pre-screener-outcome, etc.) can read it.
+    // Falls back to 'accepted' only on a clean visit (no flow AND no scenario
+    // param), so a previous Group B session doesn't bleed into a fresh visit.
+    if (req.query.flow === 'accepted' || req.query.flow === 'not-eligible') {
+        req.session.data.flow = req.query.flow;
+    } else if (!req.query.flow && !req.query.scenario) {
+        req.session.data.flow = 'accepted';
+    }
+
+    res.render('dashboard/v3.4/email-match-notification');
+
+})
+
+router.get('/dev-accepted', function (req, res) {
+
+    // Makes the "Be Part of Research dashboard" link in the accepted
+    // follow-up notification land on a live dashboard reflecting the
+    // Accepted state, instead of the old static dev-accepted.html demo
+    // (which never touched session data, so a later visit to /home would
+    // fall back to the default Recruiting card).
+    if (!req.session.data.broadInterests) {
+        req.session.data.broadInterests = [];
+    }
+
+    if (req.session.data.broadInterests.indexOf('Back pain') === -1) {
+        req.session.data.broadInterests.push('Back pain');
+    }
+
+    req.session.data.osteoStudyStatus = 'accepted';
+
+    res.redirect('/dashboard/v3.4/home');
+
+})
+
+router.get('/dev-not-eligible', function (req, res) {
+
+    // Same fix as /dev-accepted above, for the not-eligible follow-up
+    // notification's dashboard link.
+    if (!req.session.data.broadInterests) {
+        req.session.data.broadInterests = [];
+    }
+
+    if (req.session.data.broadInterests.indexOf('Back pain') === -1) {
+        req.session.data.broadInterests.push('Back pain');
+    }
+
+    req.session.data.osteoStudyStatus = 'not-eligible';
+
+    res.redirect('/dashboard/v3.4/home');
+
+})
+
 router.post('/save-status', function (req, res) {
 
-    const accountStatus = req.session.data['accountStatus'];
-
-    if (accountStatus === 'optout') {
-        res.redirect('archive');
-    } else {
-        res.redirect('home');
-    }
+    res.redirect('account-settings');
 
 })
 
@@ -52,6 +101,7 @@ router.get('/set-state', function (req, res) {
 router.get('/register-for-study', function (req, res) {
 
     req.session.data['hasRegisteredOsteo'] = true;
+    delete req.session.data.osteoStudyStatus;
 
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     const today = new Date();
@@ -59,6 +109,34 @@ router.get('/register-for-study', function (req, res) {
     req.session.data['registeredDateOsteo'] = registeredDateOsteo;
 
     res.redirect('/dashboard/v3.4/registered-interest-confirmation');
+
+})
+
+router.get('/sign-in-continue', function (req, res) {
+
+    if (!req.session.data.broadInterests) {
+        req.session.data.broadInterests = [];
+    }
+
+    if (req.session.data.broadInterests.indexOf('Back pain') === -1) {
+        req.session.data.broadInterests.push('Back pain');
+    }
+
+    res.redirect('/dashboard/v3.4/home');
+
+})
+
+router.get('/complete-eligibility', function (req, res) {
+
+    req.session.data['hasRegisteredOsteo'] = true;
+    delete req.session.data.osteoStudyStatus;
+
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const today = new Date();
+    const registeredDateOsteo = today.getDate() + ' ' + months[today.getMonth()] + ' ' + today.getFullYear();
+    req.session.data['registeredDateOsteo'] = registeredDateOsteo;
+
+    res.redirect('/dashboard/v3.4/home');
 
 })
 
@@ -104,17 +182,39 @@ router.post('/undismiss-recommended-study', undismissRecommendedStudy);
 
 router.get('/edit-interests', function (req, res) {
 
-    res.render('dashboard/v3.4/edit-interests', { healthConditionsData: healthConditionsData });
+    // Curated A-Z list of realistic, searchable conditions for user testing.
+    // "Back pain" is kept at position 5 so it is visible without scrolling.
+    const interestOptions = [
+        'Allergies',
+        'Anxiety',
+        'Arthritis',
+        'Asthma',
+        'Back pain',
+        'Cancer',
+        'Chronic fatigue syndrome',
+        'Chronic pain',
+        'Dementia',
+        'Depression',
+        'Diabetes',
+        'Eczema',
+        'Epilepsy',
+        'Heart disease',
+        'High blood pressure',
+        'Joint pain',
+        'Migraine',
+        'Osteoarthritis',
+        'Osteoporosis',
+        "Parkinson's disease",
+        'Sleep apnoea',
+        'Stroke',
+        'Thyroid conditions'
+    ];
+
+    res.render('dashboard/v3.4/edit-interests', { interestOptions: interestOptions });
 
 })
 
 router.post('/edit-interests', function (req, res) {
-
-    res.redirect('/dashboard/v3.4/account-settings?updated=true');
-
-})
-
-router.post('/edit-health-conditions', function (req, res) {
 
     res.redirect('/dashboard/v3.4/account-settings?updated=true');
 
@@ -132,9 +232,13 @@ router.post('/check-eligibility', function (req, res) {
     const diagnosisCriteria = req.session.data['diagnosisCriteria'];
     const partnerCriteria = req.session.data['partnerCriteria'];
 
-    if (ageCriteria === 'No' || diagnosisCriteria === 'No' || partnerCriteria === 'No') {
+    if (!ageCriteria || !diagnosisCriteria || !partnerCriteria) {
+        res.redirect('pre-screener-questions');
+    } else if (ageCriteria === 'No' || diagnosisCriteria === 'No' || partnerCriteria === 'No') {
+        req.session.data.osteoStudyStatus = 'not-eligible';
         res.redirect('pre-screener-ineligible');
     } else {
+        delete req.session.data.osteoStudyStatus;
         res.redirect('pre-screener-cya');
     }
 

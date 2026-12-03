@@ -5,7 +5,7 @@ module.exports = {
 currentStudies: [],
 
 matchedStudies: [
-  "Osteoarthritis Pain Management & Mobility Study"
+  "Short bouts of daily movement for people with chronic low back pain"
 ],
 
 health_conditions: [

@@ -1,0 +1,161 @@
+<!--
+  This is the main layout where you can:
+    - change the header and footer
+    - add custom CSS and JavaScript
+
+  Variant B (NHS App integration): this layout simulates a custom web view
+  launched from inside the NHS App, so it uses the standard NHS blue header
+  (NHS logo + "NHS App" service name) with no Be Part of Research / BPOR
+  branding. Cloned from dashboard/v3.4/layout.html — do not edit v3.4 from here.
+-->
+
+<!-- Extends the prototype kit template which in turn extends the NHS.UK frontend template -->
+{% set bodyClasses = "app-dashboard-v4 nhsapp-has-bottom-tabbar nhsapp-mobile-frame" %}
+{% extends "prototype-kit-template.njk" %}
+
+{% block head %}
+  <!-- Add your custom CSS or Sass in /app/assets/sass/main.scss -->
+  <link href="/assets/sass/main.css" rel="stylesheet">
+  <!-- Variant B: scoped styles for the mobile NHS App frame, compact header and bottom tab bar -->
+  <style>
+    html {
+      background-color: #d8dde0;
+    }
+
+    .nhsapp-mobile-frame {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: #f0f4f5;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+      box-sizing: border-box;
+    }
+
+    /* Neutralise NHS.UK's desktop grid widths inside the 480px phone frame,
+       so two-thirds/half/third/three-quarters columns go full-width on mobile */
+    .nhsapp-mobile-frame .nhsuk-grid-column-two-thirds,
+    .nhsapp-mobile-frame .nhsuk-grid-column-one-half,
+    .nhsapp-mobile-frame .nhsuk-grid-column-one-third,
+    .nhsapp-mobile-frame .nhsuk-grid-column-three-quarters {
+      width: 100% !important;
+      float: none !important;
+    }
+
+    /* Safe mobile padding so headings, text and cards sit neatly inside the
+       frame with zero horizontal overflow on narrow phones */
+    .nhsapp-mobile-frame .nhsuk-width-container {
+      margin: 0;
+      padding: 0 16px;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .nhsapp-has-bottom-tabbar {
+      padding-bottom: 64px;
+    }
+
+    /* Keep the "Reviewed on <date>" status line on the Not eligible card on
+       its own line underneath the tag, and prevent it wrapping mid-date
+       inside the narrow 480px mobile frame */
+    .nhsapp-mobile-frame .nhsapp-status-date {
+      display: block;
+      margin-top: 4px;
+      white-space: nowrap;
+    }
+
+    /* Compact NHS App top bar */
+    .nhsapp-compact-header .nhsuk-header__container {
+      padding: 8px 16px;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+    }
+
+    .nhsapp-compact-header .nhsuk-header__link--service,
+    .nhsapp-compact-header .nhsuk-header__link--service:link,
+    .nhsapp-compact-header .nhsuk-header__link--service:visited,
+    .nhsapp-compact-header .nhsuk-header__link--service:hover,
+    .nhsapp-compact-header .nhsuk-header__link--service:active,
+    .nhsapp-compact-header .nhsuk-header__link--service:focus {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .nhsapp-compact-header .nhsuk-header__logo {
+      fill: #ffffff;
+    }
+
+    .nhsapp-bottom-tabbar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      box-sizing: border-box;
+      z-index: 100;
+      display: flex;
+      background-color: #ffffff;
+      border-top: 1px solid #d8dde0;
+      box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .nhsapp-bottom-tabbar a,
+    .nhsapp-bottom-tabbar span {
+      flex: 1;
+      text-align: center;
+      padding: 8px 4px 10px;
+      font-size: 13px;
+      color: #4c6272;
+      text-decoration: none;
+    }
+
+    .nhsapp-bottom-tabbar a[aria-current="true"] {
+      color: #005eb8;
+      font-weight: bold;
+    }
+
+    .nhsapp-bottom-tabbar span {
+      color: #aeb7bd;
+    }
+  </style>
+{% endblock %}
+
+<!-- Edit the header -->
+<!-- Variant B: minimal NHS App top bar — logo only, no web nav (nav moved to bottom tab bar) -->
+{% block header %}
+<header class="nhsuk-header nhsapp-compact-header" role="banner" data-module="nhsuk-header" data-nhsuk-header-init="">
+   <div class="nhsuk-width-container">
+      <div class="nhsuk-header__container">
+         <a class="nhsuk-header__link nhsuk-header__link--service" href="/dashboard/v3.4-nhs-app/home" aria-label="NHS App">
+            <svg class="nhsuk-header__logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" height="28" width="70" focusable="false" role="img" aria-label="NHS">
+               <title>NHS</title>
+               <path fill="currentcolor" d="M200 0v80H0V0h200Zm-27.5 5.5c-14.5 0-29 5-29 22 0 10.2 7.7 13.5 14.7 16.3l.7.3c5.4 2 10.1 3.9 10.1 8.4 0 6.5-8.5 7.5-14 7.5s-12.5-1.5-16-3.5L135 70c5.5 2 13.5 3.5 20 3.5 15.5 0 32-4.5 32-22.5 0-19.5-25.5-16.5-25.5-25.5 0-5.5 5.5-6.5 12.5-6.5a35 35 0 0 1 14.5 3l4-13.5c-4.5-2-12-3-20-3Zm-131 2h-22l-14 65H22l9-45h.5l13.5 45h21.5l14-65H64l-9 45h-.5l-13-45Zm63 0h-18l-13 65h17l6-28H117l-5.5 28H129l13.5-65H125L119.5 32h-20l5-24.5Z"></path>
+            </svg>
+            <span class="nhsuk-header__service-name">NHS App</span>
+         </a>
+      </div>
+   </div>
+</header>
+{% endblock %}
+
+<!-- Edit the footer -->
+<!-- Variant B: plain NHS footer, no BPOR/NIHR funder-logo tiers -->
+{% block footer %}
+
+<nav class="nhsapp-bottom-tabbar" aria-label="Primary">
+  <a href="/dashboard/v3.4-nhs-app/home"{% if currentPage.startsWith('/dashboard/v3.4-nhs-app/home') %} aria-current="true"{% endif %}>Home</a>
+  <span aria-disabled="true">Services</span>
+  <span aria-disabled="true">Your health</span>
+  <a href="/dashboard/v3.4-nhs-app/nhs-app-messages"{% if currentPage.startsWith('/dashboard/v3.4-nhs-app/nhs-app-messages') %} aria-current="true"{% endif %}>Messages</a>
+</nav>
+
+{% endblock %}
+
+{% block bodyEnd %}
+  {{ super() }}
+  <script type="module" src="/assets/javascript/main.js"></script>
+  <script type="module" src="/assets/javascript/multi-select-search.js"></script>
+  {% block pageScripts %}{% endblock %}
+{% endblock %}

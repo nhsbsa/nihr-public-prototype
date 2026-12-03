@@ -28,7 +28,7 @@
       rows: [
         {
           key: { text: "Name" },
-          value: { text: "Jane Doe" }
+          value: { text: "John Jones" }
         },
         {
           key: { text: "Date of birth" },
@@ -52,14 +52,14 @@
       ]
     }) }}
 
-    <p class="nhsuk-body nhsuk-u-margin-top-6">To update your personal details, like your name or date of birth, you need to manage your NHS account.</p>
+    <p class="nhsuk-body nhsuk-u-margin-top-6">Personal details can be changed in your NHS account.</p>
     {{ actionLink({
       text: "Manage your NHS account",
       href: "/dashboard/v3.4-jdr/dummy-nhs-account"
     }) }}
 
-    <h2 class="nhsuk-heading-m nhsuk-u-margin-top-6">Areas of interest</h2>
-    <p class="nhsuk-body">We use this to send you general research news and newsletters, even for areas without a diagnosed condition.</p>
+    <h2 class="nhsuk-heading-m nhsuk-u-margin-top-6">Your research interests</h2>
+    <p class="nhsuk-body">Choose areas of research that you want to take part in. You will get automatic notifications if your details match those needed by researchers.</p>
     {% set selectedInterestsHtml %}
       {% if data.broadInterests and data.broadInterests | length %}
         {% for interest in data.broadInterests %}
@@ -72,9 +72,56 @@
     {{ summaryList({
       rows: [
         {
-          key: { text: "Selected interests" },
+          key: { text: "Selected research interests" },
           value: { html: selectedInterestsHtml },
-          actions: { items: [ { href: "/dashboard/v3.4-jdr/edit-interests", text: "Customise", visuallyHiddenText: "areas of interest" } ] }
+          actions: { items: [ { href: "/dashboard/v3.4-jdr/edit-interests", text: "Change", visuallyHiddenText: "areas of interest" } ] }
+        }
+      ]
+    }) }}
+
+    <h2 class="nhsuk-heading-m">Health conditions</h2>
+    {{ summaryList({
+      rows: [
+        {
+          key: { text: "Medical conditions" },
+          value: { text: "Yes" },
+          actions: { items: [ { href: "edit-preference", text: "Change", visuallyHiddenText: "medical conditions" } ] }
+        },
+        {
+          key: { text: "Impact of medical conditions" },
+          value: { text: "A lot" },
+          actions: { items: [ { href: "edit-preference", text: "Change", visuallyHiddenText: "impact of medical conditions" } ] }
+        },
+        {
+          key: { text: "Healthy volunteer" },
+          value: { text: "Yes" },
+          actions: { items: [ { href: "edit-preference", text: "Change", visuallyHiddenText: "healthy volunteer" } ] }
+        }
+      ]
+    }) }}
+
+    <h2 class="nhsuk-heading-m">Demographics</h2>
+    {{ summaryList({
+      rows: [
+        {
+          key: { text: "Sex" },
+          value: { text: "Female" },
+          actions: { items: [ { href: "edit-preference", text: "Change", visuallyHiddenText: "sex" } ] }
+        },
+        {
+          key: { text: "Gender identity same as sex registered at birth" },
+          value: { text: "Yes" },
+          actions: { items: [ { href: "edit-preference", text: "Change", visuallyHiddenText: "gender identity" } ] }
+        },
+        {
+          key: { text: "Ethnic group" },
+          value: { text: "White" },
+          actions: { items: [ { href: "edit-preference", text: "Change", visuallyHiddenText: "ethnic group" } ] }
+        },
+        {
+          key: { text: "White background" },
+          value: { text: "English, Welsh, Scottish, Northern Irish or British" },
+          actions: { items: [ { href: "edit-preference", text: "Change", visuallyHiddenText: "white background" } ] }
         }
       ]
     }) }}

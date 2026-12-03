@@ -1,0 +1,23 @@
+{% extends "dashboard/v3.4/layout.html" %}
+
+{% block pageTitle %}
+  Your account has been closed - Be Part of Research
+{% endblock %}
+
+{% block content %}
+
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+
+    {% call panel() %}
+      <h1 class="nhsuk-panel__title">Your account has been closed</h1>
+    {% endcall %}
+
+    <p class="nhsuk-body">You will no longer receive study invitations or other content from Be Part of Research.</p>
+
+  </div>
+</div>
+
+{% include "dashboard/v3.4/partials/prototype-nav.html" %}
+
+{% endblock %}

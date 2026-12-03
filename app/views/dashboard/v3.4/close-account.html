@@ -1,0 +1,49 @@
+{% extends "dashboard/v3.4/layout.html" %}
+
+{% block pageTitle %}
+  Are you sure you want to close your account? - Be Part of Research
+{% endblock %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "account-settings",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+
+    <h1 class="nhsuk-heading-xl">Are you sure you want to close your account?</h1>
+
+    <p class="nhsuk-body">Closing your account will permanently delete:</p>
+
+    <ul class="nhsuk-list nhsuk-list--bullet">
+      <li>your account and personal details</li>
+      <li>your areas of interest and study matches</li>
+      <li>your contact preferences</li>
+      <li>your matching and application history</li>
+    </ul>
+
+    <p class="nhsuk-body">This cannot be undone.</p>
+
+    <form action="account-closed" method="post" novalidate>
+      <input type="hidden" name="accountStatus" value="closed">
+      {{ button({
+        text: "Yes, close my account",
+        classes: "nhsuk-button--warning"
+      }) }}
+    </form>
+
+    <p class="nhsuk-body">
+      <a class="nhsuk-link" href="account-settings">Cancel</a>
+    </p>
+
+  </div>
+</div>
+
+{% include "dashboard/v3.4/partials/prototype-nav.html" %}
+
+{% endblock %}

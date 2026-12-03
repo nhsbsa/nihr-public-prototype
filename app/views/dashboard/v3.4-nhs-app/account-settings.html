@@ -1,0 +1,129 @@
+{% extends "dashboard/v3.4-nhs-app/layout.html" %}
+
+{% block pageTitle %}
+  Account settings - Be Part of Research
+{% endblock %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "/dashboard/v3.4-nhs-app/home",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-full">
+    {% if data.accountStatus == 'optout' %}
+      {{ notificationBanner({
+        titleText: "Important",
+        html: "<p>Your account is opted out. Study matching has been stopped for your account. Your information and data have not been deleted &mdash; you can resume study matching at any time below.</p>"
+      }) }}
+    {% endif %}
+
+    {% if query.updated %}
+      {{ notificationBanner({
+        variant: "success",
+        html: "<h3 class=\"nhsuk-notification-banner__heading\">Success</h3><p>Your areas of interest have been updated.</p>"
+      }) }}
+    {% endif %}
+
+    <h1 class="nhsuk-heading-xl">Account settings</h1>
+  </div>
+</div>
+
+<div class="nhsuk-grid-row">
+
+  <div class="nhsuk-grid-column-two-thirds">
+
+    <h2 class="nhsuk-heading-m">Personal details</h2>
+    {{ summaryList({
+      rows: [
+        {
+          key: { text: "Name" },
+          value: { text: "John Jones" }
+        },
+        {
+          key: { text: "Date of birth" },
+          value: { text: "12 March 1980" }
+        },
+        {
+          key: { text: "Email" },
+          value: { text: "john.j@email.com" }
+        },
+        {
+          key: { text: "Postcode" },
+          value: { text: "B44 0AA" }
+        }
+      ]
+    }) }}
+
+    <p class="nhsuk-body nhsuk-u-margin-top-6">Your name and date of birth come from your NHS account. You can <a href="/dashboard/v3.4-nhs-app/dummy-nhs-account">manage your NHS account</a> in the NHS App.</p>
+
+    <h2 class="nhsuk-heading-m nhsuk-u-margin-top-6">Areas of interest</h2>
+    <p class="nhsuk-body">We use this to send you general research news and newsletters, even for areas without a diagnosed condition.</p>
+    {% set selectedInterestsHtml %}
+      {% if data.broadInterests and data.broadInterests | length %}
+        {% for interest in data.broadInterests %}
+          {{ tag({ text: interest, classes: "nhsuk-tag--grey nhsuk-u-margin-bottom-2" }) }}
+        {% endfor %}
+      {% else %}
+        <p class="nhsuk-u-margin-bottom-0">You have not selected any areas of interest yet.</p>
+      {% endif %}
+    {% endset %}
+    {{ summaryList({
+      rows: [
+        {
+          key: { text: "Selected interests" },
+          value: { html: selectedInterestsHtml },
+          actions: { items: [ { href: "/dashboard/v3.4-nhs-app/edit-interests", text: "Customise", visuallyHiddenText: "areas of interest" } ] }
+        }
+      ]
+    }) }}
+
+    <h2 class="nhsuk-heading-m nhsuk-u-margin-top-6">Contact preferences</h2>
+    <p class="nhsuk-body">Manage how researchers can contact you about studies, and update your newsletter settings.</p>
+    {{ button({
+      text: "Manage contact preferences",
+      href: "/dashboard/v3.4-nhs-app/contact-preferences",
+      classes: "nhsuk-button--secondary nhsuk-u-margin-bottom-0"
+    }) }}
+
+    <h2 class="nhsuk-heading-m nhsuk-u-margin-top-6">Data and consent</h2>
+    {% call card() %}
+      <h3 class="nhsuk-heading-s">Account status</h3>
+      <p class="nhsuk-body">You can change your participation status at any time.</p>
+      <form action="save-status" method="post" novalidate>
+        {{ radios({
+          classes: "nhsuk-radios--small",
+          name: "accountStatus",
+          formGroup: { classes: "nhsuk-u-margin-bottom-4" },
+          items: [
+            { value: "active", text: "Active & matching", id: "status-active", checked: (data.accountStatus == "active" or not data.accountStatus) },
+            { value: "optout", text: "Opt out", id: "status-optout", checked: (data.accountStatus == "optout"), hint: { text: "Stop study matching but keep your account and information. You can resume at any time." } }
+          ]
+        }) }}
+        {{ button({
+          text: "Save status",
+          id: "save-status",
+          classes: "nhsuk-button--secondary nhsuk-u-margin-bottom-0"
+        }) }}
+      </form>
+    {% endcall %}
+
+    <h2 class="nhsuk-heading-m nhsuk-u-margin-top-6" id="close-account">Close your account</h2>
+    <p class="nhsuk-body">Closing your account will permanently delete your account and all of your data. This cannot be undone.</p>
+    {{ button({
+      text: "Close your account",
+      href: "close-account",
+      classes: "nhsuk-button--secondary nhsuk-u-margin-bottom-0"
+    }) }}
+  </div>
+
+</div>
+
+{% include "dashboard/v3.4-nhs-app/partials/prototype-nav.html" %}
+
+
+{% endblock %}
