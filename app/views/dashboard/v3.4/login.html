@@ -1,71 +1,70 @@
-{% set layout = "layout.html" %}
+{% extends "layout-bpor.html" %}
 
-{% if data['brand'] == "JDR" %}
-  {% set layout = "layout-volunteer-jdr.html" %}
-{% elseif data['brand'] == "BPOR" %}
-  {% set layout = "layout-volunteer-bpor.html" %}
-{% endif %}
+{% block beforeContent %}
 
-{% extends layout %}
+{{ backLink({
+  "href": "javascript:history.go(-1)",
+  "text": "Back"
+}) }}
+
+{% endblock %}
 
 {% block content %}
-  
+
 <div class="nhsuk-grid-row">
   <div class="nhsuk-grid-column-two-thirds">
 
-    <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-two-thirds">
+      <h1 class="nhsuk-heading-l">Choose how to log in to your account</h1>
+      <h2 class="nhsuk-heading-m">Use NHS Login</h1>
 
-      <h1 class="nhsuk-heading-l">Log in to your account</h1>
+      <p>Use this option if you registered for Join Dementia Research or Be Part of Research with NHS login. NHS login is only available in England, Wales and the Isle of Man.</p>
 
-      <form action="/{{folder}}/{{subfolder}}/researcher-login" method="post" novalidate>
+        <p>
+          <a href="/dashboard/v3.4/sign-in-continue" role="button" draggable="false" class="nhslogin-button" data-module="nhsuk-button">
+            Continue to NHS login
+          </a>
+        </p>
+
+
+        <div class="nhsuk-grid-row">
+          <div class="nhsuk-grid-column-two-thirds">
+
+            <h2 class="nhsuk-heading-m">Use email and password to log in</h1>
+
+            <form action="/{{folder}}/{{subfolder}}/researcher-login" method="post" novalidate>
   
-      {{ input({
-        id: "emailAddress",
-        name: "emailAddress",
-        type: "email",
-        classes: "nhsuk-input--width-20",
-        label: {
-          text: "Email address"
-        }
-      }) }}
+            {{ input({
+              id: "emailAddress",
+              name: "emailAddress",
+              type: "email",
+              classes: "nhsuk-input--width-20",
+              label: {
+                text: "Email address"
+               }
+            }) }}
 
-      {{ passwordInput({
-        label: {
-          text: "Password"
-        },
-        id: "password",
-        name: "password",
-        classes: "nhsuk-input--width-20"
-      }) }}
+            {{ passwordInput({
+              label: {
+                text: "Password"
+              },
+              id: "password",
+              name: "password",
+              classes: "nhsuk-input--width-20"
+            }) }}
 
       
+            <p><a href="/login/v1/bpor/forgot-password" class="nhsuk-link jdr-link-pink">Forgot your password?</a></p>
 
-      <p><a href="" class="nhsuk-link jdr-link-pink">Forgot your password?</a></p>
+            <a href="/dashboard/v3.4/sign-in-continue" role="button" draggable="false" class="nhsuk-button" data-module="nhsuk-button">
+              Log in
+            </a>
 
-      <a href="/dashboard/v3.4/home" role="button" draggable="false" class="nhsuk-button jdr-button-pink" data-module="nhsuk-button">
-        Log in
-      </a>
+            </form>
 
-      </form>
-
-    </div>
-  </div>
-
-
-
-<h2 class="nhsuk-heading-m nhsuk-u-margin-top-4">Log in with NHS login</h2>
-
-<p>Use this option if you registered for Join Dementia Research or Be Part of Research with NHS login. NHS login is only available in England, Wales and the Isle of Man.</p>
-
-<p>
-  <a href="/dashboard/v3.4/home" role="button" draggable="false" class="nhslogin-button" data-module="nhsuk-button">
-    Continue to NHS login
-  </a>
-</p>
-
-
+          </div>
+         </div>
         
+      </form>
     </div>
   </div>
 </div>
