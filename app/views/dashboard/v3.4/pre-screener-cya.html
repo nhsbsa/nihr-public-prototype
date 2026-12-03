@@ -17,19 +17,19 @@
     {{ summaryList({
       rows: [
         {
-          key: { text: "Are you aged between 50 and 85?" },
-          value: { text: "Yes" },
+          key: { text: "Are you aged 18 or over?" },
+          value: { text: data['ageCriteria'] },
           actions: { items: [ { href: "pre-screener-questions", text: "Change", visuallyHiddenText: "your answer about your age" } ] }
         },
         {
-          key: { text: "Do you have a clinical diagnosis of early-stage cognitive impairment?" },
-          value: { text: "Yes" },
-          actions: { items: [ { href: "pre-screener-questions", text: "Change", visuallyHiddenText: "your answer about your diagnosis" } ] }
+          key: { text: "Have you had low back pain for 3 months or longer?" },
+          value: { text: data['diagnosisCriteria'] },
+          actions: { items: [ { href: "pre-screener-questions", text: "Change", visuallyHiddenText: "your answer about how long you have had low back pain" } ] }
         },
         {
-          key: { text: "Do you have a family member, partner or friend who can help confirm any changes?" },
-          value: { text: "Yes" },
-          actions: { items: [ { href: "pre-screener-questions", text: "Change", visuallyHiddenText: "your answer about having a study partner" } ] }
+          key: { text: "Are you living independently and able to do light physical movement as part of your daily activities?" },
+          value: { text: data['partnerCriteria'] },
+          actions: { items: [ { href: "pre-screener-questions", text: "Change", visuallyHiddenText: "your answer about your independence and mobility" } ] }
         }
       ]
     }) }}

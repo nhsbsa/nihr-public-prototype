@@ -8,11 +8,11 @@
 
 <div class="nhsuk-grid-row">
   <div class="nhsuk-grid-column-two-thirds">
-    {{ backLink({ text: "Back to study details", href: "details", classes: "nhsuk-u-margin-bottom-4" }) }}
+    {{ backLink({ text: "Back to study details", href: "study-osteo/page-3", classes: "nhsuk-u-margin-bottom-4" }) }}
 
     <h1 class="nhsuk-heading-xl">Check if you are eligible</h1>
 
-    <p class="nhsuk-body">You will now be asked a few short questions to check if you are a match for the Osteoarthritis Pain Management & Mobility Study.</p>
+    <p class="nhsuk-body">You will now be asked a few short questions to check if you are a match for the Short bouts of daily movement for people with chronic low back pain study.</p>
 
     {% call card({ classes: "nhsuk-card--grey nhsuk-u-margin-bottom-5" }) %}
       <h2 class="nhsuk-heading-s nhsuk-u-margin-bottom-1">Applying as</h2>
@@ -24,6 +24,18 @@
 
     <h2 class="nhsuk-heading-m">How we use your answers</h2>
     <p class="nhsuk-body">Your answers are stored securely. They will only be shared with the University Hospitals Birmingham research team if you are eligible and choose to take part.</p>
+
+    {% call details({
+      summaryText: "How we handle your data"
+    }) %}
+      <p class="nhsuk-body">If you can take part in this study, we:</p>
+      <ul class="nhsuk-list nhsuk-list--bullet">
+        <li>only store that you are eligible to take part - we'll delete this information once it's no longer needed for this study</li>
+        <li>do not store any of the data linked to the health conditions that make you eligible</li>
+      </ul>
+      <p class="nhsuk-body">If you cannot take part, we do not keep any of your data relating to this study.</p>
+      <p class="nhsuk-body">This information only applies to the data you give us to check if you can take part in this particular study. General data linked to your Be Part of Research account is not affected.</p>
+    {% endcall %}
 
     {{ button({ 
       text: "Start questions", 

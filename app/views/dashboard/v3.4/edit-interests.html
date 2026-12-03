@@ -14,11 +14,11 @@
     <p class="nhsuk-body">We use this to send you general research news and newsletters, even for areas without a diagnosed condition.</p>
 
     {% set broadInterestItems = [] %}
-    {% for key, category in healthConditionsData %}
+    {% for interestText in interestOptions %}
       {% set _ = broadInterestItems.push({
-        value: category.text,
-        text: category.text,
-        checked: (data.broadInterests and category.text in data.broadInterests)
+        value: interestText,
+        text: interestText,
+        checked: (data.broadInterests and interestText in data.broadInterests)
       }) %}
     {% endfor %}
 

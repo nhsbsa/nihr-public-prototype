@@ -1,0 +1,57 @@
+{% extends "dashboard/v3.4-nhs-app/layout.html" %}
+
+{% from "contents-list/macro.njk" import contentsList %}
+
+{% block pageTitle %}
+  About this study - Short bouts of daily movement for people with chronic low back pain - Be Part of Research
+{% endblock %}
+
+{% block content %}
+
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+
+    <h1 class="nhsuk-heading-xl">Short bouts of daily movement for people with chronic low back pain</h1>
+
+    <p class="nhsuk-body-l">Testing whether very short, flexible bouts of movement throughout the day ("Snacktivity") is practical and helpful for people with chronic low back pain.</p>
+
+    <div class="nhsuk-u-margin-bottom-4">
+      <strong class="nhsuk-tag nhsuk-tag--blue">Online</strong>
+      <strong class="nhsuk-tag nhsuk-tag--yellow">Birmingham</strong>
+    </div>
+
+    {{ contentsList({
+      items: [
+        { href: "/dashboard/v3.4-nhs-app/study-osteo/page-1", text: "Study overview" },
+        { href: "/dashboard/v3.4-nhs-app/study-osteo/page-2", text: "What does the study involve", current: true },
+        { href: "/dashboard/v3.4-nhs-app/study-osteo/page-3", text: "Taking part in the study" }
+      ]
+    }) }}
+
+    <h2 class="nhsuk-heading-l">What you will do</h2>
+    <p class="nhsuk-body">You will have a 15-minute telephone screening call to check your eligibility. If eligible, you will attend one in-person visit at the Birmingham Hub (lasting up to 45 minutes) where we will explain how to track your daily activity and ask you to complete a short baseline questionnaire about your pain and movement.</p>
+    <p class="nhsuk-body">After that, you will take part in the study for 8 weeks, fitting short bouts of movement into your day, and complete two brief online check-ins.</p>
+
+    <h2 class="nhsuk-heading-l">Incentives and reimbursement</h2>
+    <p class="nhsuk-body">You will not be paid for taking part, but your travel costs to and from the Birmingham Regional Hub will be fully reimbursed.</p>
+
+    <h2 class="nhsuk-heading-l">Number of visits</h2>
+    <p class="nhsuk-body">One in-person clinic visit and two online check-ins.</p>
+
+    {{ pagination({
+      previous: {
+        labelText: "Study overview",
+        href: "/dashboard/v3.4-nhs-app/study-osteo/page-1"
+      },
+      next: {
+        labelText: "Taking part in the study",
+        href: "/dashboard/v3.4-nhs-app/study-osteo/page-3"
+      }
+    }) }}
+
+  </div>
+</div>
+
+{% include "dashboard/v3.4-nhs-app/partials/prototype-nav.html" %}
+
+{% endblock %}

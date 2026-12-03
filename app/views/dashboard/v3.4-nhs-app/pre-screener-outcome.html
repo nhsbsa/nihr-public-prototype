@@ -1,0 +1,48 @@
+{% extends "dashboard/v3.4-nhs-app/layout.html" %}
+
+{% block pageTitle %}
+  You are eligible for this study - Be Part of Research
+{% endblock %}
+
+{% block content %}
+
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+
+    {% call panel() %}
+      <h1 class="nhsuk-panel__title">We've shared your details with the research team</h1>
+    {% endcall %}
+
+    <h2 class="nhsuk-heading-m">What happens next</h2>
+
+    <p class="nhsuk-body">Someone from the research team will contact you to let you know what happens next. They may:</p>
+
+    <ul class="nhsuk-list nhsuk-list--bullet">
+      <li>offer you a place on the study</li>
+      <li>ask you some further questions to make sure you can take part</li>
+    </ul>
+
+    <h2 class="nhsuk-heading-m">Check your email</h2>
+
+    <p class="nhsuk-body">We'll send an email to your registered address once the research team has reviewed your details, letting you know how and when you'll be contacted.</p>
+
+    {{ button({ text: "Return to dashboard", href: "/dashboard/v3.4-nhs-app/complete-eligibility", classes: "nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-0" }) }}
+
+    <hr class="nhsuk-section-break nhsuk-section-break--visible nhsuk-u-margin-top-6">
+
+    {% if data.flow == 'not-eligible' %}
+    <p class="nhsuk-body-s nhsuk-u-secondary-text-color nhsuk-u-margin-bottom-0">
+      <a class="nhsuk-u-secondary-text-color" href="/dashboard/v3.4-nhs-app/nhs-app-messages?scenario=not-eligible">Continue to follow-up NHS App message (prototype)</a>
+    </p>
+    {% else %}
+    <p class="nhsuk-body-s nhsuk-u-secondary-text-color nhsuk-u-margin-bottom-0">
+      <a class="nhsuk-u-secondary-text-color" href="/dashboard/v3.4-nhs-app/nhs-app-messages?scenario=accepted">Continue to follow-up NHS App message (prototype)</a>
+    </p>
+    {% endif %}
+
+  </div>
+</div>
+
+{% include "dashboard/v3.4-nhs-app/partials/prototype-nav.html" %}
+
+{% endblock %}
