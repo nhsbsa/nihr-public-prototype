@@ -33,7 +33,7 @@
     {% if query.updated %}
       {{ notificationBanner({
         variant: "success",
-        html: "<h3 class=\"nhsuk-notification-banner__heading\">Success</h3><p>Your response has been saved.</p>"
+        html: "<h3 class=\"nhsuk-notification-banner__heading\">Your response has been saved.</h3>"
       }) }}
     {% endif %}
 
@@ -61,7 +61,23 @@
 
       <h2 class="nhsuk-heading-l nhsuk-u-margin-bottom-4">Studies suggested for you</h2>
 
-      <p class="nhsuk-body nhsuk-u-margin-top-6">We have identified these studies based on your health interests. You can find more by updating your conditions or searching.</p>
+      <p class="nhsuk-body nhsuk-u-margin-top-6">We are showing new studies that match your profile and your preferred areas of research.</p>
+      {% if data.broadInterests and data.broadInterests | length %}
+        <p class="nhsuk-body">
+          Here are the latest study matches for
+          {%- for interest in data.broadInterests -%}
+            {%- if loop.first %} {{ interest }}
+            {%- elif loop.last and loop.length == 2 %} and {{ interest }}
+            {%- elif loop.last %}, and {{ interest }}
+            {%- else %}, {{ interest }}
+            {%- endif -%}
+          {%- endfor -%}.
+        </p>
+      {% else %}
+        <p class="nhsuk-body">
+          You have not selected any areas of interest yet.
+        </p>
+      {% endif %}
 
       {% set memoryMatch = data.broadInterests and ("Alzheimer's disease" in data.broadInterests or "Cognitive health" in data.broadInterests) %}
       {% set diabetesMatch = data.broadInterests and "Type 2 diabetes" in data.broadInterests %}
@@ -358,12 +374,12 @@
       href: "/dashboard/v3.4-nhs-app/account-settings",
       heading: "Account settings",
       headingLevel: 3,
-      description: "Manage your interests, contact preferences and account status",
+      description: "Manage your research interests, contact preferences and account status",
       classes: "nhsuk-u-margin-top-6 nhsuk-u-margin-bottom-6"
     }) }}
 
-    <h2>Search all public studies</h2>
-    <p>You can also browse all active clinical trials across the UK on the main public website. Because this is a public search tool, you cannot save studies directly to your account from there yet.</p>
+    <h2>Search all studies</h2>
+    <p>You can search for any study registered with Be Part of Research. This is a separate service and you will not be able to save studies you search for in your profile.</p>
     <p><a href="https://bepartofresearch.nihr.ac.uk/results/search-results?query=&location=" target="_blank" rel="noopener noreferrer">Search for other studies on the Be Part of Research website (opens in a new tab)</a></p>
 
   </div>
