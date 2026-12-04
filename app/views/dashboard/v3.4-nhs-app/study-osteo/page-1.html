@@ -20,17 +20,20 @@
 
     <h1 class="nhsuk-heading-xl">Short bouts of daily movement for people with chronic low back pain</h1>
 
-    {% if query.status == 'rejected' %}
+    {% if data['osteoStudyStatus'] == 'not-eligible' %}
       <div class="nhsuk-inset-text">
         <span class="nhsuk-u-visually-hidden">Information: </span>
-        <h3 class="nhsuk-heading-s">You are not eligible for this study</h3>
-        <p>The research team has reviewed your details. Unfortunately, your profile does not match the specific medical criteria needed for this phase of the study.</p>
-        <p>Thank you for registering your interest. You do not need to take any further action for this study.</p>
+        <p>Thank you for registering your interest. Unfortunately, your profile does not match the criteria needed for this study. You do not need to take any further action, and you can dismiss this study from your list.</p>
+      </div>
+    {% elif data['osteoStudyStatus'] == 'accepted' %}
+      <div class="nhsuk-inset-text">
+        <span class="nhsuk-u-visually-hidden">Information: </span>
+        <p>The research team has reviewed your details and confirmed you can take part in this study. They will contact you directly with your next steps.</p>
       </div>
     {% elif data['hasRegisteredOsteo'] %}
       <div class="nhsuk-inset-text">
         <span class="nhsuk-u-visually-hidden">Information: </span>
-        <p>You have registered your interest in this study. Your details have been sent to the research team.</p>
+        <p>You’ve registered an interest with this study. The research team will review your details and contact you if you can take part. This may take up to 6 weeks.</p>
       </div>
     {% endif %}
 
