@@ -234,12 +234,26 @@ router.post('/check-eligibility', function (req, res) {
 
     if (!ageCriteria || !diagnosisCriteria || !partnerCriteria) {
         res.redirect('pre-screener-questions');
+    } else {
+        res.redirect('pre-screener-cya');
+    }
+
+})
+
+router.post('/confirm-eligibility', function (req, res) {
+
+    const ageCriteria = req.session.data['ageCriteria'];
+    const diagnosisCriteria = req.session.data['diagnosisCriteria'];
+    const partnerCriteria = req.session.data['partnerCriteria'];
+
+    if (!ageCriteria || !diagnosisCriteria || !partnerCriteria) {
+        res.redirect('pre-screener-questions');
     } else if (ageCriteria === 'No' || diagnosisCriteria === 'No' || partnerCriteria === 'No') {
         req.session.data.osteoStudyStatus = 'not-eligible';
         res.redirect('pre-screener-ineligible');
     } else {
         delete req.session.data.osteoStudyStatus;
-        res.redirect('pre-screener-cya');
+        res.redirect('pre-screener-outcome');
     }
 
 })

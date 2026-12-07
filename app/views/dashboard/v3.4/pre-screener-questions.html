@@ -16,6 +16,7 @@
 
       {{ radios({
         name: "ageCriteria",
+        value: data['ageCriteria'],
         fieldset: {
           legend: { text: "Are you aged 18 or over?", classes: "nhsuk-fieldset__legend--m" }
         },
@@ -27,6 +28,7 @@
 
       {{ radios({
         name: "diagnosisCriteria",
+        value: data['diagnosisCriteria'],
         fieldset: {
           legend: { text: "Have you had low back pain for 3 months or longer?", classes: "nhsuk-fieldset__legend--m" }
         },
@@ -38,6 +40,7 @@
 
       {{ radios({
         name: "partnerCriteria",
+        value: data['partnerCriteria'],
         fieldset: {
           legend: { text: "Are you living independently and able to do light physical movement as part of your daily activities?", classes: "nhsuk-fieldset__legend--m" }
         },
