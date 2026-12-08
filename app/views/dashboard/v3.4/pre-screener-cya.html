@@ -39,7 +39,9 @@
       text: "You cannot change your answers after you submit them."
     }) }}
 
-    {{ button({ text: "Submit answers", href: "pre-screener-outcome", classes: "nhsuk-u-margin-bottom-0" }) }}
+    <form action="confirm-eligibility" method="post">
+      {{ button({ text: "Submit answers", classes: "nhsuk-u-margin-bottom-0" }) }}
+    </form>
   </div>
 </div>
 
