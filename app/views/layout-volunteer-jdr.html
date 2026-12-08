@@ -12,9 +12,15 @@
 {%- from '_components/phase-banner/macro.njk' import nhsukPhaseBanner %}
 {%- from '_components/multiselect-search/macro.njk' import searchableCheckboxes %}
 
+<!-- Apply custom NIHR branding -->
+
+{% set htmlAttributes = { "class": "brand-jdr" } %}
+{% set bodyClasses = "brand-jdr" %}
+
 {% block head %}
   <!-- Add your custom CSS or Sass in /app/assets/sass/main.scss -->
   <link href="/assets/sass/main.css" rel="stylesheet">
+  <link href="https://stage.researcher.recruitregistryvolunteers.nihr.ac.uk/common-brand/jdr-brand.css" rel="stylesheet">
 {% endblock %}
 
 <!-- Edit the header -->
