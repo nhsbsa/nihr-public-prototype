@@ -11,9 +11,17 @@
 
 {%- from '_components/phase-banner/macro.njk' import nhsukPhaseBanner %}
 
+<!-- Apply custom NIHR branding -->
+
+{% set htmlAttributes = { "class": "brand-nihr" } %}
+{% set bodyClasses = "brand-nihr" %}
+
 {% block head %}
   <!-- Add your custom CSS or Sass in /app/assets/sass/main.scss -->
   <link href="/assets/sass/main.css" rel="stylesheet">
+  <link href="https://stage.researcher.recruitregistryvolunteers.nihr.ac.uk/common-brand/nihr-brand.css" rel="stylesheet">
+  <link type="font/woff2" href="https://stage.researcher.recruitregistryvolunteers.nihr.ac.uk/recruit-registry-volunteers/admin/assets/fonts/archia-bold-webfont.woff2" rel="preload" as="font" crossorigin>
+  <link type="font/woff2" href="https://stage.researcher.recruitregistryvolunteers.nihr.ac.uk/recruit-registry-volunteers/admin/assets/fonts/inclusive-sans-latin.woff2" rel="preload" as="font" crossorigin>
 {% endblock %}
 
 <!-- Edit the header -->

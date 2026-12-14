@@ -12,7 +12,7 @@
 {%- from '_components/phase-banner/macro.njk' import nhsukPhaseBanner %}
 {%- from '_components/multiselect-search/macro.njk' import searchableCheckboxes %}
 
-<!-- Apply custom NIHR branding -->
+<!-- Apply custom JDR branding -->
 
 {% set htmlAttributes = { "class": "brand-jdr" } %}
 {% set bodyClasses = "brand-jdr" %}
@@ -21,6 +21,10 @@
   <!-- Add your custom CSS or Sass in /app/assets/sass/main.scss -->
   <link href="/assets/sass/main.css" rel="stylesheet">
   <link href="https://stage.researcher.recruitregistryvolunteers.nihr.ac.uk/common-brand/jdr-brand.css" rel="stylesheet">
+  <link type="font/woff2" href="https://stage.researcher.recruitregistryvolunteers.nihr.ac.uk/recruit-registry-volunteers/volunteer/assets/fonts/inclusive-sans-latin.woff2" rel="preload" as="font" crossorigin>
+  <link type="font/woff2" href="https://stage.researcher.recruitregistryvolunteers.nihr.ac.uk/recruit-registry-volunteers/volunteer/assets/fonts/archia-bold-webfont.woff2" rel="preload" as="font" crossorigin>
+  <link type="font/woff2" href="https://stage.researcher.recruitregistryvolunteers.nihr.ac.uk/recruit-registry-volunteers/volunteer/assets/fonts/lato-bold.ttf" rel="preload" as="font" crossorigin>
+  <link type="font/woff2" href="https://stage.researcher.recruitregistryvolunteers.nihr.ac.uk/recruit-registry-volunteers/volunteer/assets/fonts/gotham-bold-regular.ttf" rel="preload" as="font" crossorigin>
 {% endblock %}
 
 <!-- Edit the header -->

@@ -14,9 +14,19 @@
 <!-- Extends the prototype kit template which in turn extends the NHS.UK frontend template -->
 {% extends "prototype-kit-template.njk" %}
 
+<!-- Apply custom BPOR branding -->
+
+{% set htmlAttributes = { "class": "brand-bpor" } %}
+{% set bodyClasses = "brand-bpor" %}
+
 {% block head %}
   <!-- Add your custom CSS or Sass in /app/assets/sass/main.scss -->
   <link href="/assets/sass/main.css" rel="stylesheet">
+  <link href="https://stage.researcher.recruitregistryvolunteers.nihr.ac.uk/common-brand/bpor-brand.css" rel="stylesheet">
+  <link type="font/woff2" href="https://stage.researcher.recruitregistryvolunteers.nihr.ac.uk/recruit-registry-volunteers/volunteer/assets/fonts/inclusive-sans-latin.woff2" rel="preload" as="font" crossorigin>
+  <link type="font/woff2" href="https://stage.researcher.recruitregistryvolunteers.nihr.ac.uk/recruit-registry-volunteers/volunteer/assets/fonts/archia-bold-webfont.woff2" rel="preload" as="font" crossorigin>
+  <link type="font/woff2" href="https://stage.researcher.recruitregistryvolunteers.nihr.ac.uk/recruit-registry-volunteers/volunteer/assets/fonts/lato-bold.ttf" rel="preload" as="font" crossorigin>
+  <link type="font/woff2" href="https://stage.researcher.recruitregistryvolunteers.nihr.ac.uk/recruit-registry-volunteers/volunteer/assets/fonts/gotham-bold-regular.ttf" rel="preload" as="font" crossorigin>
 {% endblock %}
 
 <!-- Edit the header -->
